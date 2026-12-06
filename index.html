@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#021a11">
-<title>Painel Import Money</title>
+<title>Painel Import Finances</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23021a11'/%3E%3Crect x='6' y='17' width='5' height='9' rx='1.5' fill='%2317a566'/%3E%3Crect x='13.5' y='11' width='5' height='15' rx='1.5' fill='%2317a566'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1.5' fill='%2317a566'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -145,7 +145,7 @@ details.numeros-tabela summary{cursor:pointer;color:var(--texto2);min-height:32p
 
 <div id="entrada">
   <form id="fLogin" novalidate>
-    <h1>Painel Import Money</h1>
+    <h1>Painel Import Finances</h1>
     <p style="color:var(--texto2)">Acesso só para administradores.</p>
     <label>E-mail<input id="email" type="email" name="username" autocomplete="username" required></label>
     <label>Senha<input id="senha" type="password" name="password" autocomplete="current-password" required></label>
@@ -162,7 +162,8 @@ details.numeros-tabela summary{cursor:pointer;color:var(--texto2);min-height:32p
 <div id="painel" hidden>
   <header>
     <div>
-      <h1>Painel Import Money</h1>
+      <h1>Painel Import Finances</h1>
+      <p class="quando">Números do Import Finances. Contas no site, planos e banco de dados somam o site inteiro.</p>
       <div class="quando" id="quando" aria-live="polite"></div>
     </div>
     <div class="acoes">
@@ -405,7 +406,7 @@ details.numeros-tabela summary{cursor:pointer;color:var(--texto2);min-height:32p
       faltou('espaço do CMS') ? null : [h('span', { classe: 'estado ' + nivel, texto: palavra + ': ' + pct(cms.itens, cms.limite) + ' de ' + num(cms.limite) }),
         h('div', { classe: 'medidor' }, h('i', { estilo: 'width:' + Math.min(100, cheio * 100) + '%' + (nivel ? ';background:var(--' + nivel + ')' : '') }))]);
     return h('div', { classe: 'numeros principais' },
-      numero('Pessoas que usaram o app nos últimos 7 dias', semUso ? '—' : num(u.d7),
+      numero('Pessoas que usaram o Import Finances nos últimos 7 dias', semUso ? '—' : num(u.d7),
         semUso ? null : 'Hoje: ' + num(u.hoje) + ' · Ontem: ' + num(u.ontem) + ' · Últimos 30 dias: ' + num(u.d30), 'destaque'),
       numero('Contas criadas no site', faltou('contas do site') ? '—' : num(c.total),
         faltou('contas do site') ? null : '+' + num(c.d7) + ' em 7 dias · ' + num(c.hoje) + ' hoje'),
@@ -432,7 +433,7 @@ details.numeros-tabela summary{cursor:pointer;color:var(--texto2);min-height:32p
         : h('p', { classe: 'vazio', texto: 'A contagem por dia começa quando o dashboard for publicado: o gráfico se forma a partir daí. Enquanto isso, veja “Quando cada pessoa usou pela última vez”, logo abaixo.' }));
     return h('section', {}, cabeca, h('div', { classe: 'grade' },
       cartao('Pessoas usando o app por dia', u.porDiaDesde ? 'Contagem por dia desde ' + diaMes(u.porDiaDesde) : '', usoCorpo, 'largo'),
-      cartao('Contas novas por dia', '', faltou('contas do site') ? semLeitura() : colunas(corta(dados.contas.porDia), [{ campo: 'n', nome: 'Contas novas', cor: 'var(--s1)' }])),
+      cartao('Contas novas por dia', 'No site inteiro', faltou('contas do site') ? semLeitura() : colunas(corta(dados.contas.porDia), [{ campo: 'n', nome: 'Contas novas', cor: 'var(--s1)' }])),
       cartao('Instalações do app por dia', 'A contagem começou em 20/11', faltou('instalações') ? semLeitura() : colunas(corta(dados.instalacoes.porDia), seriesAparelhos)),
       cartao('Pessoas que ativaram a notificação, por dia', 'Só as que continuam ativas', faltou('recursos do app') ? semLeitura() : colunas(corta(dados.notificacoes.porDia), [{ campo: 'n', nome: 'Ativaram', cor: 'var(--s1)' }]), 'largo')));
   }
@@ -513,7 +514,7 @@ details.numeros-tabela summary{cursor:pointer;color:var(--texto2);min-height:32p
 
   function carteiraSecao() {
     var c = dados.carteira;
-    return secao('Carteira de Ações (Import Money)', faltou('carteira') ? semLeitura() : h('div', { classe: 'numeros' },
+    return secao('Outra plataforma: Carteira de Ações (Import Money)', faltou('carteira') ? semLeitura() : h('div', { classe: 'numeros' },
       numero('Pessoas com carteira salva', num(c.pessoas)),
       numero('Salvaram algo em 7 dias', num(c.usaram7d)),
       numero('Salvaram algo em 30 dias', num(c.usaram30d))));
@@ -568,7 +569,7 @@ details.numeros-tabela summary{cursor:pointer;color:var(--texto2);min-height:32p
     var f = dados.leiturasComFalha || [];
     juntar(alvo, [
       f.length ? h('div', { classe: 'alerta', role: 'alert', texto: 'Não consegui ler agora: ' + f.join(', ') + '. Os números dessas partes não aparecem. Toque em Atualizar.' }) : null,
-      destaques(), ultimosDiasSecao(), usoSecao(), aparelhosSecao(), recursosSecao(), desafioSecao(), vendasSecao(), carteiraSecao(), sugestoesSecao(), saudeSecao(), notas(),
+      destaques(), ultimosDiasSecao(), usoSecao(), aparelhosSecao(), recursosSecao(), desafioSecao(), vendasSecao(), sugestoesSecao(), saudeSecao(), carteiraSecao(), notas(),
     ]);
     redesenhos.forEach(function (fn) { fn(); });
     window.scrollTo(0, rolagem);
